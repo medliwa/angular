@@ -1,0 +1,49 @@
+<div class="container">
+  <header>
+    <h1>{{ isEdit ? "Modifier l'atelier" : ' ATELIER mohamed liwa belmahdhi' }}</h1>
+    <a routerLink="/" class="btn btn-back">← Retour</a>
+  </header>
+
+  <p *ngIf="error" class="error">{{ error }}</p>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" class="form">
+    <div class="field">
+      <label for="nom">Nom *</label>
+      <input id="nom" type="text" formControlName="nom" placeholder="Nom de l'atelier" />
+      <span class="hint" *ngIf="form.get('nom')?.touched && form.get('nom')?.invalid">
+        Obligatoire, minimum 5 caractères.
+      </span>
+    </div>
+
+    <div class="field">
+      <label for="emailformateur">Email formateur *</label>
+      <input id="emailformateur" type="email" formControlName="emailformateur" placeholder="formateur@exemple.com" />
+      <span class="hint" *ngIf="form.get('emailformateur')?.touched && form.get('emailformateur')?.invalid">
+        Email obligatoire et valide.
+      </span>
+    </div>
+
+    <div class="field">
+      <label for="nbrparticipant">Nombre de participants *</label>
+      <input id="nbrparticipant" type="number" min="16" formControlName="nbrparticipant" />
+      <span class="hint" *ngIf="form.get('nbrparticipant')?.touched && form.get('nbrparticipant')?.invalid">
+        Doit être un nombre positif strictement supérieur à 15.
+      </span>
+    </div>
+
+    <div class="field checkbox">
+      <label>
+        <input type="checkbox" formControlName="status" />
+        Status actif
+      </label>
+    </div>
+
+    <div class="actions">
+      <button type="submit" class="btn btn-primary" [disabled]="form.invalid || loading">
+        {{ loading ? 'Enregistrement...' : (isEdit ? 'Mettre à jour' : 'Créer') }}
+      </button>
+      <a routerLink="/" class="btn btn-secondary">Annuler</a>
+    </div>
+  </form>
+</div>
+

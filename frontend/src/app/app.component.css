@@ -1,0 +1,22 @@
+nav {
+  background: #2d3748;
+  padding: 0.75rem 1.5rem;
+  display: flex;
+  gap: 1.5rem;
+}
+
+nav a {
+  color: #e2e8f0;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+nav a:hover,
+nav a.active {
+  color: #fff;
+}
+
+main {
+  min-height: calc(100vh - 48px);
+  background: #edf2f7;
+}

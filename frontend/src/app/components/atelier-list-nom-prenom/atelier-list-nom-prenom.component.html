@@ -1,0 +1,42 @@
+<div class="container">
+  <header>
+    <h1>Gestion des ateliers</h1>
+    <a routerLink="/ateliers/nouveau" class="btn btn-primary">Nouvel atelier</a>
+  </header>
+
+  <p *ngIf="error" class="error">{{ error }}</p>
+  <p *ngIf="loading">Chargement...</p>
+
+  <table *ngIf="!loading && ateliers.length" class="table">
+    <thead>
+      <tr>
+        <th>Id</th>
+        <th>Nom</th>
+        <th>Email formateur</th>
+        <th>Participants</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let a of ateliers">
+        <td>{{ a.id }}</td>
+        <td>{{ a.nom }}</td>
+        <td>{{ a.emailformateur }}</td>
+        <td>{{ a.nbrparticipant }}</td>
+        <td>
+          <span class="badge" [class.badge-off]="!a.status">{{ a.status ? 'Actif' : 'Inactif' }}</span>
+        </td>
+        <td>
+          <a [routerLink]="['/ateliers/edit', a.id]" class="btn btn-sm btn-edit">Modifier</a>
+          <button type="button" class="btn btn-sm btn-delete" (click)="delete(a.id!, a.nom)">Supprimer</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p *ngIf="!loading && !ateliers.length" class="empty">
+    Aucun atelier. <a routerLink="/ateliers/nouveau">Créer le premier</a>.
+  </p>
+</div>
+
